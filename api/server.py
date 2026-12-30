@@ -6,6 +6,7 @@ import asyncio
 import json
 import math
 import os
+from contextlib import asynccontextmanager
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -49,10 +50,18 @@ from shield import (
 )
 from shield.persistence import ShieldDatabase
 
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    global _event_loop
+    _event_loop = asyncio.get_running_loop()
+    yield
+
+
 app = FastAPI(
     title="Agent Shield API",
-    version="0.3.0",
+    version="0.3.1",
     description="Defense-in-depth prompt injection firewall, DLP/Policy/Decision Engine & AI Resume Ranker.",
+    lifespan=_lifespan,
 )
 
 # Live WebSocket subscribers for real-time Findings / Decisions / Approvals / Executions
@@ -295,12 +304,6 @@ class EmailRunRequest(BaseModel):
     scenario_id: str
 
 
-@app.on_event("startup")
-async def _capture_loop() -> None:
-    global _event_loop
-    _event_loop = asyncio.get_running_loop()
-
-
 @app.websocket("/ws/events")
 async def ws_events(websocket: WebSocket) -> None:
     await websocket.accept()
@@ -444,11 +447,16 @@ def _build_status_payload() -> dict[str, Any]:
     return {
         "status": "up",
         "engine": "Agent Shield",
-        "version": "0.3.0",
+        "version": "0.3.1",
         "mode": _runtime_shield.config.mode.value,
         "scenarios_loaded": len(_scenarios),
         "gemini_configured": gemini_ok,
         "gemini_model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"),
+        "storage_mode": (
+            "postgresql"
+            if os.getenv("DATABASE_URL")
+            else ("sqlite_ephemeral_tmp" if os.getenv("VERCEL") else "sqlite_local")
+        ),
         "persistence": db_stats,
         "invariants": inv,
         "services": [
@@ -737,7 +745,8 @@ def api_get_audit(
     limit: int = 200,
 ) -> list[dict[str, Any]]:
     persisted = _db.list_audit_events(layer=layer, action=action, session_id=session_id, limit=limit)
-    if persisted:
+    # Only fall back to in-memory buffer when no filter was applied and DB is completely empty!
+    if persisted or layer or action or session_id:
         return persisted
     return [e.model_dump(mode="json") for e in _runtime_shield.audit.get_events(session_id)]
 

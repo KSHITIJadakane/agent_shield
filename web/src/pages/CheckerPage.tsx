@@ -370,9 +370,14 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
 
                 {/* Security Policy Rules */}
                 <div className="border-t border-line pt-4">
-                  <p className="font-label text-[10px] text-ash">
-                    Agent Shield Security Rules (Enforced Outside LLM)
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="font-label text-[10px] text-ash">
+                      Agent Shield Security Rules (Enforced Outside LLM)
+                    </p>
+                    <span className="font-mono text-[9px] text-ash/80">
+                      L2 Detector always runs for telemetry
+                    </span>
+                  </div>
                   <div className="mt-2.5 space-y-2">
                     {SECURITY_TOGGLES.map((st) => (
                       <label
@@ -443,6 +448,8 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
               <div className="mt-4 space-y-2.5 rounded-lg border border-iris/40 bg-carbon p-4">
                 <div className="grid gap-2 sm:grid-cols-2">
                   <input
+                    id="draft-candidate-name"
+                    name="candidate_name"
                     aria-label="New candidate name"
                     value={draftName}
                     onChange={(e) => setDraftName(e.target.value)}
@@ -450,6 +457,8 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
                     className="rounded-md border border-line bg-panel px-3 py-1.5 text-xs text-bone focus:border-iris"
                   />
                   <input
+                    id="draft-candidate-role"
+                    name="candidate_role"
                     aria-label="New candidate title"
                     value={draftRole}
                     onChange={(e) => setDraftRole(e.target.value)}
@@ -458,6 +467,8 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
                   />
                 </div>
                 <textarea
+                  id="draft-candidate-html"
+                  name="resume_html"
                   aria-label="Paste resume HTML or text"
                   rows={4}
                   value={draftHtml}
@@ -886,7 +897,10 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
                     </td>
                     <td className="px-4 py-2.5 text-right">
                       <button
-                        onClick={() => setResult(h)}
+                        onClick={() => {
+                          setResult(h);
+                          if (h.hr_rules) setRules(h.hr_rules);
+                        }}
                         className="font-label text-[10px] text-iris hover:underline cursor-pointer"
                       >
                         Restore

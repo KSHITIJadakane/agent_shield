@@ -201,6 +201,7 @@ export interface StatusPayload {
   scenarios_loaded: number;
   gemini_configured: boolean;
   gemini_model: string;
+  storage_mode?: string;
   persistence: {
     runs_count: number;
     pending_approvals: number;

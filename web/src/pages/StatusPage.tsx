@@ -39,7 +39,7 @@ export function StatusPage() {
                   {status.engine} Checker
                 </p>
                 <p className="mt-0.5 font-mono text-xs text-ash">
-                  v{status.version} · mode={status.mode} · {status.scenarios_loaded} scenarios ·{" "}
+                  v{status.version} · mode={status.mode} · {status.storage_mode || "sqlite"} ·{" "}
                   {status.persistence.runs_count} saved runs · {status.persistence.audit_events_count} audit events
                 </p>
               </div>

@@ -79,3 +79,13 @@ def test_v2_registry_and_email_api_endpoints():
     assert t_off.status_code == 200 and t_off.json()["enabled"] is False
     t_on = client.patch("/api/policies/allow_public_approved_transfer", json={"enabled": True})
     assert t_on.status_code == 200 and t_on.json()["enabled"] is True
+
+    # Regression: /api/audit?layer=L1_NORMALIZER must NEVER leak L2_MCP_GUARD rows!
+    filtered = client.get("/api/audit?layer=L1_NORMALIZER")
+    assert filtered.status_code == 200
+    for row in filtered.json():
+        assert row["layer"] == "L1_NORMALIZER"
+
+    # Non-existent /api/* path must return 404 JSON, never HTML fallback
+    miss = client.get("/api/does_not_exist")
+    assert miss.status_code == 404
