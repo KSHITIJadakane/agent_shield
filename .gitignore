@@ -14,12 +14,10 @@ venv/
 # Logs & generated files
 *.jsonl
 *.log
-*.db
 *.db-journal
 
-# Frontend
+# Frontend dependencies
 web/node_modules/
-web/dist/
 
 # Internal notes / confidential docs
 mindset/
