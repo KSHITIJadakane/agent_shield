@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Menu, X } from "lucide-react";
 
 export const NAV_LINKS = [
@@ -64,10 +65,105 @@ export function MobileMenuDrawer({
 }) {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   function go(path: string) {
     setOpen(false);
     onNavigate(path);
   }
+
+  const drawer =
+    open && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            className="fixed inset-0 z-[90] md:hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Site navigation"
+          >
+            {/* Full-viewport Backdrop (portaled out of backdrop-blur headers) */}
+            <div
+              className="drawer-fade-in fixed inset-0 bg-black/75 backdrop-blur-sm"
+              onClick={() => setOpen(false)}
+            />
+
+            {/* Slide-in Solid Opaque Drawer from Left */}
+            <aside className="drawer-slide-in guides fixed inset-y-0 left-0 flex h-[100dvh] max-h-[100dvh] w-[84vw] max-w-[316px] flex-col justify-between overflow-y-auto overscroll-contain border-r border-line bg-[#121216] px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-[20px_0_60px_rgba(0,0,0,0.85)]">
+              <div>
+                <div className="flex items-center justify-between border-b border-line pb-4">
+                  <button
+                    type="button"
+                    onClick={() => go("/")}
+                    className="flex items-center gap-2.5 cursor-pointer"
+                  >
+                    <BrandMark size={26} />
+                    <span className="font-display text-sm font-bold uppercase tracking-wider text-bone">
+                      Agent Shield
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(false)}
+                    aria-label="Close navigation menu"
+                    className="inline-flex size-9 items-center justify-center rounded-md border border-line bg-carbon text-ash hover:border-white/40 hover:text-bone cursor-pointer"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+
+                <nav className="mt-4 space-y-1.5">
+                  {NAV_LINKS.map((lnk) => {
+                    const active = currentPath === lnk.path;
+                    return (
+                      <button
+                        key={lnk.path}
+                        type="button"
+                        onClick={() => go(lnk.path)}
+                        className={`flex w-full flex-col rounded-lg border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                          active
+                            ? "border-iris/60 bg-accent-brand/25 text-bone"
+                            : "border-transparent bg-transparent text-bone/90 hover:border-line hover:bg-raised"
+                        }`}
+                      >
+                        <span className="font-display text-sm font-bold uppercase tracking-wide">
+                          {lnk.label}
+                        </span>
+                        <span className="mt-0.5 text-[11px] text-ash">{lnk.sub}</span>
+                      </button>
+                    );
+                  })}
+                </nav>
+              </div>
+
+              <div className="mt-6 border-t border-line pt-4">
+                <button
+                  type="button"
+                  onClick={() => go("/app")}
+                  className="btn-sweep min-h-11 w-full rounded-md bg-bone px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-carbon cursor-pointer"
+                >
+                  Rank Resumes Now
+                </button>
+                <p className="mt-3 text-center font-label text-[10px] text-ash/80">
+                  Evidence over trust · L1–L5 active
+                </p>
+              </div>
+            </aside>
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <>
@@ -80,75 +176,7 @@ export function MobileMenuDrawer({
       >
         <Menu className="size-5" />
       </button>
-
-      {open && (
-        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Site navigation">
-          {/* Backdrop */}
-          <div
-            className="absolute inset-0 bg-carbon/80 backdrop-blur-sm"
-            onClick={() => setOpen(false)}
-          />
-
-          {/* Slide-in Drawer from Left */}
-          <aside className="guides relative flex h-full w-[82vw] max-w-[310px] flex-col justify-between border-r border-line bg-panel p-5 shadow-2xl">
-            <div>
-              <div className="flex items-center justify-between border-b border-line pb-4">
-                <button
-                  onClick={() => go("/")}
-                  className="flex items-center gap-2.5 cursor-pointer"
-                >
-                  <BrandMark size={26} />
-                  <span className="font-display text-sm font-bold uppercase tracking-wider text-bone">
-                    Agent Shield
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Close navigation menu"
-                  className="inline-flex size-9 items-center justify-center rounded-md border border-line bg-carbon text-ash hover:border-white/40 hover:text-bone cursor-pointer"
-                >
-                  <X className="size-4" />
-                </button>
-              </div>
-
-              <nav className="mt-4 space-y-1.5">
-                {NAV_LINKS.map((lnk) => {
-                  const active = currentPath === lnk.path;
-                  return (
-                    <button
-                      key={lnk.path}
-                      onClick={() => go(lnk.path)}
-                      className={`flex w-full flex-col rounded-lg border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
-                        active
-                          ? "border-iris/60 bg-accent-brand/20 text-bone"
-                          : "border-transparent bg-transparent text-bone/85 hover:border-line hover:bg-raised"
-                      }`}
-                    >
-                      <span className="font-display text-sm font-bold uppercase tracking-wide">
-                        {lnk.label}
-                      </span>
-                      <span className="mt-0.5 text-[11px] text-ash">{lnk.sub}</span>
-                    </button>
-                  );
-                })}
-              </nav>
-            </div>
-
-            <div className="border-t border-line pt-4">
-              <button
-                onClick={() => go("/app")}
-                className="btn-sweep min-h-11 w-full rounded-md bg-bone px-4 py-2.5 font-display text-xs font-bold uppercase tracking-wide text-carbon cursor-pointer"
-              >
-                Rank Resumes Now
-              </button>
-              <p className="mt-3 text-center font-label text-[10px] text-ash/80">
-                Evidence over trust · L1–L5 active
-              </p>
-            </div>
-          </aside>
-        </div>
-      )}
+      {drawer}
     </>
   );
 }

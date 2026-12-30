@@ -281,10 +281,27 @@
   animation: intro-corner-lock 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
 
+@keyframes drawer-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.drawer-fade-in {
+  animation: drawer-fade-in 0.18s ease-out both;
+}
+
+@keyframes drawer-slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.drawer-slide-in {
+  animation: drawer-slide-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .plumb-swing, .scan-beam, .finding-pop, .strike-line::after, .swap-in, .marquee-track, .live-dot,
   .intro-line, .intro-bob, .intro-word, .intro-status,
-  .intro-corner-tl, .intro-corner-tr, .intro-corner-bl, .intro-corner-br {
+  .intro-corner-tl, .intro-corner-tr, .intro-corner-bl, .intro-corner-br,
+  .drawer-fade-in, .drawer-slide-in {
     animation: none !important;
   }
   .strike-line::after { width: 100%; }
