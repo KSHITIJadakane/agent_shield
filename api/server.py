@@ -783,4 +783,7 @@ if _WEB_DIST.is_dir():
         candidate = (_WEB_DIST / full_path).resolve()
         if full_path and candidate.is_file() and str(candidate).startswith(str(_WEB_DIST.resolve())):
             return FileResponse(str(candidate))
-        return FileResponse(str(_WEB_DIST / "index.html"))
+        return FileResponse(
+            str(_WEB_DIST / "index.html"),
+            headers={"Cache-Control": "no-cache, max-age=0, must-revalidate"},
+        )
