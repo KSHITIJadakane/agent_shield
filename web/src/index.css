@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --color-carbon: #0c0c0e;
+  --color-ink: #0c0c0e;
+  --color-panel: #17171a;
+  --color-raised: #212126;
+  --color-line: #2e2e34;
+  --color-bone: #edebe6;
+  --color-ash: #9b9aa1;
+  --color-accent-brand: #4b3fd1;
+  --color-iris: #a39cff;
+  --color-series-shield: #8a80f2;
+  --color-series-base: #22a596;
+  --color-ok: #3dc48a;
+  --color-blocking: #ff6a5c;
+  --color-major: #f0a03c;
+  --color-minor: #74a7f0;
+  --color-paper: #eceae4;
+  --color-paper-ink: #b3261e;
+
+  --font-sans: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-label: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0c0c0e;
+    color: #edebe6;
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid #a39cff;
+    outline-offset: 2px;
+  }
+  main h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-label {
+  font-family: var(--font-label);
+  font-variation-settings: "wdth" 74;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- Plumbline architectural drafting textures --- */
+.guides {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #edebe612 calc(25% - 1px) 25%),
+    repeating-linear-gradient(transparent 0 119px, #edebe60b 119px 120px);
+}
+
+.guides-dark {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #ffffff14 calc(25% - 1px) 25%),
+    repeating-linear-gradient(transparent 0 119px, #ffffff0d 119px 120px);
+}
+
+.contours {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='600' viewBox='0 0 900 600'%3E%3Cg fill='none' stroke='%23edebe6' stroke-opacity='.065' stroke-width='1'%3E%3Cpath d='M-50 80 Q 200 10 450 90 T 950 70'/%3E%3Cpath d='M-50 150 Q 220 70 460 150 T 950 140'/%3E%3Cpath d='M-50 230 Q 210 150 470 235 T 950 220'/%3E%3Cpath d='M-50 320 Q 240 240 480 315 T 950 300'/%3E%3Cpath d='M-50 410 Q 230 330 460 405 T 950 390'/%3E%3Cpath d='M-50 500 Q 250 420 490 495 T 950 485'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 900px 600px;
+}
+
+.paper {
+  color: #0c0c0e;
+  background-color: #eceae4;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.6),
+    0 30px 60px -20px rgba(0, 0, 0, 0.72),
+    0 12px 24px -12px rgba(0, 0, 0, 0.58);
+}
+
+.ruled {
+  background-image:
+    linear-gradient(90deg, transparent 0 2.5rem, rgba(194, 54, 43, 0.35) 2.5rem calc(2.5rem + 1px), transparent calc(2.5rem + 1px)),
+    repeating-linear-gradient(transparent 0 calc(2.1rem - 1px), rgba(12, 12, 14, 0.08) calc(2.1rem - 1px) 2.1rem);
+}
+
+.hl-block {
+  box-shadow: inset 0 -3px 0 #ff6a5c;
+  background: rgba(255, 106, 92, 0.14);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.crosshairs {
+  position: relative;
+}
+.crosshairs::before,
+.crosshairs::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: rgba(237, 235, 230, 0.55);
+  pointer-events: none;
+}
+.crosshairs::before {
+  top: -7px;
+  left: -7px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+.crosshairs::after {
+  bottom: -7px;
+  right: -7px;
+  border-bottom: 1.5px solid;
+  border-right: 1.5px solid;
+}
+
+/* --- Plumbline button sweep --- */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 300ms ease-out, transform 120ms ease;
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #4b3fd1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease-out;
+  z-index: -1;
+}
+.btn-sweep:hover {
+  color: #ffffff;
+}
+.btn-sweep:hover::before {
+  transform: scaleX(1);
+}
+.btn-sweep:active {
+  transform: scale(0.97);
+}
+
+/* --- Kinetic Hero & Marquee Animations --- */
+@keyframes plumb-swing {
+  0% { transform: rotate(14deg); }
+  22% { transform: rotate(-9deg); }
+  45% { transform: rotate(5deg); }
+  68% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+.plumb-swing {
+  transform-origin: 17px 2px;
+  animation: plumb-swing 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes scan-y {
+  0% { top: 4%; opacity: 0; }
+  10% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 92%; opacity: 0; }
+}
+.scan-beam {
+  animation: scan-y 4s ease-in-out infinite;
+}
+
+@keyframes finding-pop {
+  0%, 35% { opacity: 0; transform: translateY(8px) scale(0.96); }
+  48%, 88% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+.finding-pop {
+  animation: finding-pop 4s ease-in-out infinite;
+}
+
+@keyframes strike-draw {
+  0%, 10% { width: 0%; }
+  30%, 92% { width: 100%; }
+  100% { width: 0%; }
+}
+.strike-line {
+  position: relative;
+  display: inline-block;
+}
+.strike-line::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 0.11em;
+  background: #ff6a5c;
+  border-radius: 2px;
+  width: 0%;
+  animation: strike-draw 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes swap-pulse {
+  0%, 24% { opacity: 0.25; transform: translateY(10px); }
+  38%, 90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0.25; transform: translateY(6px); }
+}
+.swap-in {
+  animation: swap-pulse 5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(61, 196, 138, 0.55); }
+  50% { box-shadow: 0 0 0 7px rgba(61, 196, 138, 0); }
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plumb-swing, .scan-beam, .finding-pop, .strike-line::after, .swap-in, .marquee-track, .live-dot {
+    animation: none !important;
+  }
+  .strike-line::after { width: 100%; }
+  .swap-in { opacity: 1; transform: none; }
+}

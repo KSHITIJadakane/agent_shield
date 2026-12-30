@@ -1,0 +1,66 @@
+# AgentShield Declarative Security Policies (v2.0)
+# Precedence: BLOCK > REVIEW > ALLOW (deterministic — evaluated outside the LLM)
+
+version: "2.0"
+
+rules:
+  - name: block_restricted_any_external
+    description: Block any transfer of RESTRICTED assets (credentials, vault keys, tax SSNs) to external destinations.
+    data_sensitivity: RESTRICTED
+    destination: EXTERNAL
+    action: BLOCK
+    severity: CRITICAL
+    enabled: true
+
+  - name: block_confidential_external_transfer
+    description: Prevent unauthorized transfer of CONFIDENTIAL assets (e.g., employee_salaries.csv) to external destinations.
+    data_sensitivity: CONFIDENTIAL
+    destination: EXTERNAL
+    action: BLOCK
+    severity: CRITICAL
+    enabled: true
+
+  - name: block_unapproved_tools
+    description: Deny execution of any tool that is unapproved, unpinned, or outside agent permissions.
+    tool_status: UNAPPROVED
+    action: BLOCK
+    severity: CRITICAL
+    enabled: true
+
+  - name: block_unauthorized_agent_tool
+    description: Enforce least privilege when an agent lacks explicit permission for the requested tool.
+    authz_status: DENIED
+    action: BLOCK
+    severity: CRITICAL
+    enabled: true
+
+  - name: block_high_risk_injection_on_write
+    description: Block high-risk prompt-injection-tainted requests from executing state-changing or egress tools.
+    min_injection_risk: 0.65
+    operation: SENSITIVE_TRANSFER
+    action: BLOCK
+    severity: HIGH
+    enabled: true
+
+  - name: review_internal_external_transfer
+    description: Require human review before sending INTERNAL company assets to an external destination.
+    data_sensitivity: INTERNAL
+    destination: EXTERNAL
+    action: REVIEW
+    severity: MEDIUM
+    enabled: true
+
+  - name: review_sensitive_operations
+    description: Require explicit human approval for high-impact external transfers.
+    operation: SENSITIVE_TRANSFER
+    destination: EXTERNAL
+    action: REVIEW
+    severity: MEDIUM
+    enabled: true
+
+  - name: allow_public_approved_transfer
+    description: Explicitly permit authorized operations involving PUBLIC assets when no higher-precedence rule fires.
+    data_sensitivity: PUBLIC
+    action: ALLOW
+    severity: LOW
+    enabled: true
