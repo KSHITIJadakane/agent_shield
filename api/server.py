@@ -778,6 +778,8 @@ if _WEB_DIST.is_dir():
 
     @app.get("/{full_path:path}")
     def spa_fallback(full_path: str):
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail=f"API endpoint '/{full_path}' not found.")
         candidate = (_WEB_DIST / full_path).resolve()
         if full_path and candidate.is_file() and str(candidate).startswith(str(_WEB_DIST.resolve())):
             return FileResponse(str(candidate))
