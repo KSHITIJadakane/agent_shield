@@ -7,3 +7,4 @@ fastapi>=0.115
 uvicorn>=0.30
 typer>=0.12
 rich>=13.0
+google-genai>=2.0
