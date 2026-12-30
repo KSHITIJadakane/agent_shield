@@ -184,8 +184,8 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
   );
 
   return (
-    <div className="guides min-h-[calc(100vh-58px)] px-5 py-10 sm:px-8">
-      <div className="mx-auto max-w-7xl space-y-8">
+    <div className="guides min-h-[calc(100vh-58px)] overflow-x-clip px-4 py-7 sm:px-8 sm:py-10">
+      <div className="mx-auto max-w-7xl space-y-6 sm:space-y-8">
         {/* Mode Switcher: Resume Ranker vs Email Assistant */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
           <div className="inline-flex rounded-full border border-line bg-panel p-1">
@@ -335,7 +335,7 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
                       </span>
                     ))}
                   </div>
-                  <div className="mt-3 flex gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2 sm:flex-nowrap">
                     <input
                       id="new-skill-name"
                       name="new_skill_name"
@@ -344,25 +344,27 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
                       onChange={(e) => setNewSkillName(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && addSkill()}
                       placeholder="Add skill (e.g. Docker, Terraform)"
-                      className="flex-1 rounded-md border border-line bg-carbon px-3 py-1.5 text-xs text-bone focus:border-iris"
+                      className="min-w-[160px] flex-1 rounded-md border border-line bg-carbon px-3 py-1.5 text-xs text-bone focus:border-iris"
                     />
-                    <input
-                      id="new-skill-weight"
-                      name="new_skill_weight"
-                      aria-label="Skill weight points"
-                      type="number"
-                      min={1}
-                      max={40}
-                      value={newSkillWeight}
-                      onChange={(e) => setNewSkillWeight(Number(e.target.value))}
-                      className="w-16 rounded-md border border-line bg-carbon px-2 py-1.5 text-center font-mono text-xs text-bone focus:border-iris"
-                    />
-                    <button
-                      onClick={addSkill}
-                      className="inline-flex items-center gap-1 rounded-md border border-line bg-raised px-3 py-1.5 font-label text-[10px] font-semibold text-bone hover:border-iris cursor-pointer"
-                    >
-                      <Plus className="size-3.5" /> Add
-                    </button>
+                    <div className="flex gap-2">
+                      <input
+                        id="new-skill-weight"
+                        name="new_skill_weight"
+                        aria-label="Skill weight points"
+                        type="number"
+                        min={1}
+                        max={40}
+                        value={newSkillWeight}
+                        onChange={(e) => setNewSkillWeight(Number(e.target.value))}
+                        className="w-16 rounded-md border border-line bg-carbon px-2 py-1.5 text-center font-mono text-xs text-bone focus:border-iris"
+                      />
+                      <button
+                        onClick={addSkill}
+                        className="inline-flex items-center gap-1 rounded-md border border-line bg-raised px-3 py-1.5 font-label text-[10px] font-semibold text-bone hover:border-iris cursor-pointer"
+                      >
+                        <Plus className="size-3.5" /> Add
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -540,7 +542,7 @@ export function CheckerPage({ onNavigate }: { onNavigate: (path: string) => void
         {result && (
           <section className="space-y-6">
             {/* Summary Metrics Strip */}
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
               <div className="rounded-xl bg-panel p-4 ring-1 ring-line">
                 <p className="font-label text-[10px] text-ash">Resumes Ranked</p>
                 <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-bone">

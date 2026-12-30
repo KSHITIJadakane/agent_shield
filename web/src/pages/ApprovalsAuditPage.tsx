@@ -31,7 +31,7 @@ export function ApprovalsPage() {
   }
 
   return (
-    <div className="guides relative min-h-[calc(100vh-58px)] px-5 py-12 sm:px-8">
+    <div className="guides relative min-h-[calc(100vh-58px)] overflow-x-clip px-4 py-8 sm:px-8 sm:py-12">
       <HangingPlumbDecor />
       <div className="mx-auto max-w-5xl space-y-8">
         <div>
@@ -175,7 +175,7 @@ export function AuditPage() {
   const layers = ["", "L1_NORMALIZER", "L2_DETECTOR", "L2_MCP_GUARD", "L4_POLICY", "L4_HITL", "L5_OUTPUT"];
 
   return (
-    <div className="guides relative min-h-[calc(100vh-58px)] px-5 py-12 sm:px-8">
+    <div className="guides relative min-h-[calc(100vh-58px)] overflow-x-clip px-4 py-8 sm:px-8 sm:py-12">
       <HangingPlumbDecor />
       <div className="mx-auto max-w-6xl space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">

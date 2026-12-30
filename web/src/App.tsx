@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { AppHeader } from "./components/BrandMark";
+import { IntroOverlay } from "./components/IntroOverlay";
 import { AboutPage } from "./pages/AboutPage";
 import { ApprovalsPage, AuditPage } from "./pages/ApprovalsAuditPage";
 import { CheckerPage } from "./pages/CheckerPage";
@@ -29,11 +30,17 @@ export default function App() {
   }
 
   if (path === "/") {
-    return <LandingPage onNavigate={navigate} />;
+    return (
+      <>
+        <IntroOverlay />
+        <LandingPage onNavigate={navigate} />
+      </>
+    );
   }
 
   return (
     <div className="min-h-screen bg-carbon text-bone">
+      <IntroOverlay />
       <AppHeader currentPath={path} onNavigate={navigate} />
       {path === "/app" && <CheckerPage onNavigate={navigate} />}
       {path === "/gateway" && <RegistryPage />}

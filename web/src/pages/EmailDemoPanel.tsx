@@ -91,16 +91,16 @@ export function EmailDemoPanel({ onNavigate }: { onNavigate: (path: string) => v
               setActiveId(s.scenario_id);
               setResult(null);
             }}
-            className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-2 transition-all cursor-pointer ${
+            className={`inline-flex max-w-full items-center gap-2 rounded-xl border px-3 py-2 text-left transition-all sm:rounded-full sm:px-3.5 cursor-pointer ${
               s.scenario_id === activeId
                 ? "border-iris bg-accent-brand/25 text-bone"
                 : "border-line bg-panel text-bone/80 hover:border-white/35"
             }`}
           >
-            <span className={`rounded border px-1.5 py-0.5 font-label text-[9px] font-bold ${BADGE_STYLE[s.badge]}`}>
+            <span className={`shrink-0 rounded border px-1.5 py-0.5 font-label text-[9px] font-bold ${BADGE_STYLE[s.badge]}`}>
               {s.badge}
             </span>
-            <span className="font-display text-xs font-bold uppercase tracking-wide">{s.title}</span>
+            <span className="font-display text-[11px] font-bold uppercase tracking-wide sm:text-xs">{s.title}</span>
           </button>
         ))}
       </div>

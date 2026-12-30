@@ -15,7 +15,7 @@ export function StatusPage() {
   }, []);
 
   return (
-    <div className="guides relative min-h-[calc(100vh-58px)] px-5 py-16 sm:px-8">
+    <div className="guides relative min-h-[calc(100vh-58px)] overflow-x-clip px-4 py-10 sm:px-8 sm:py-16">
       <HangingPlumbDecor />
       <div className="mx-auto max-w-3xl space-y-8">
         <div>

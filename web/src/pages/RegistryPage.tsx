@@ -79,7 +79,7 @@ export function RegistryPage() {
   }
 
   return (
-    <div className="guides relative min-h-[calc(100vh-58px)] px-5 py-12 sm:px-8">
+    <div className="guides relative min-h-[calc(100vh-58px)] overflow-x-clip px-4 py-8 sm:px-8 sm:py-12">
       <HangingPlumbDecor />
       <div className="mx-auto max-w-6xl space-y-10">
         <div>
