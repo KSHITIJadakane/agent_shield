@@ -6,13 +6,28 @@ Zero external DB setup required; survives refreshes and server restarts cleanly.
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import sqlite3
 from pathlib import Path
 from typing import Any
 
 from .models import ApprovalRequest, AuditEvent, utc_now_iso
 
-DEFAULT_DB_PATH = Path("agent_shield.db")
+_REPO_DB_PATH = Path(__file__).resolve().parent.parent / "agent_shield.db"
+
+
+def _resolve_default_db_path() -> Path:
+    """Use writable /tmp/agent_shield.db on Vercel serverless (repo FS is read-only)."""
+    if os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"):
+        tmp_db = Path("/tmp/agent_shield.db")
+        if not tmp_db.exists() and _REPO_DB_PATH.is_file():
+            shutil.copy2(_REPO_DB_PATH, tmp_db)
+        return tmp_db
+    return _REPO_DB_PATH
+
+
+DEFAULT_DB_PATH = _resolve_default_db_path()
 
 
 class ShieldDatabase:
