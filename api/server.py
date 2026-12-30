@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -751,10 +751,22 @@ def api_get_audit(
     return [e.model_dump(mode="json") for e in _runtime_shield.audit.get_events(session_id)]
 
 
+def _serve_spa_index() -> HTMLResponse:
+    """Serve index.html without Last-Modified/ETag so Vercel frozen mtimes never cause 304 stale bundles."""
+    return HTMLResponse(
+        content=(_WEB_DIST / "index.html").read_text(encoding="utf-8"),
+        headers={
+            "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+            "Pragma": "no-cache",
+            "Expires": "0",
+        },
+    )
+
+
 @app.get("/approvals")
 def list_approvals(request: Request, session_id: str | None = None, status: str | None = None):
     if "text/html" in request.headers.get("accept", "") and (_WEB_DIST / "index.html").is_file():
-        return FileResponse(str(_WEB_DIST / "index.html"))
+        return _serve_spa_index()
     return api_list_approvals(session_id=session_id, status=status)
 
 
@@ -772,7 +784,7 @@ def get_audit(
     limit: int = 200,
 ):
     if "text/html" in request.headers.get("accept", "") and (_WEB_DIST / "index.html").is_file():
-        return FileResponse(str(_WEB_DIST / "index.html"))
+        return _serve_spa_index()
     return api_get_audit(session_id=session_id, layer=layer, action=action, limit=limit)
 
 
@@ -792,7 +804,4 @@ if _WEB_DIST.is_dir():
         candidate = (_WEB_DIST / full_path).resolve()
         if full_path and candidate.is_file() and str(candidate).startswith(str(_WEB_DIST.resolve())):
             return FileResponse(str(candidate))
-        return FileResponse(
-            str(_WEB_DIST / "index.html"),
-            headers={"Cache-Control": "no-cache, max-age=0, must-revalidate"},
-        )
+        return _serve_spa_index()

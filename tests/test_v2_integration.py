@@ -89,3 +89,16 @@ def test_v2_registry_and_email_api_endpoints():
     # Non-existent /api/* path must return 404 JSON, never HTML fallback
     miss = client.get("/api/does_not_exist")
     assert miss.status_code == 404
+
+    # Regression: SPA index.html must never return 304 on Vercel's frozen Last-Modified date
+    for route in ["/", "/approvals", "/audit"]:
+        r_html = client.get(
+            route,
+            headers={
+                "Accept": "text/html",
+                "If-Modified-Since": "Sat, 20 Oct 2018 01:46:40 GMT",
+            },
+        )
+        assert r_html.status_code == 200
+        assert "no-store" in r_html.headers.get("cache-control", "")
+        assert "last-modified" not in r_html.headers
